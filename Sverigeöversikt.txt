@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sverige-Resan: Regional Analys</title>
+<style>
+    :root {
+        --primary: #1e3a8a;
+        --secondary: #64748b;
+        --accent: #22c55e; /* Green */
+        --highlight: #f59e0b; /* Orange for Tablet/Weekend */
+        --bg: #f8fafc;
+        --line-color: #cbd5e1;
+    }
+    body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #334155; margin: 0; padding: 40px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    
+    header { text-align: center; margin-bottom: 60px; }
+    h1 { color: var(--primary); margin: 0; font-size: 2.5rem; }
+    .subtitle { font-size: 1.1rem; color: var(--secondary); margin-top: 10px; }
+
+    /* TIMELINE STRUCTURE */
+    .timeline { position: relative; padding: 20px 0; }
+    
+    /* The vertical line */
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 0; bottom: 0; left: 40px; /* Position of line */
+        width: 4px;
+        background: var(--line-color);
+        border-radius: 2px;
+    }
+
+    /* REGION CARD */
+    .region-stop {
+        position: relative;
+        margin-bottom: 60px;
+        padding-left: 100px; /* Space for the marker */
+    }
+    
+    /* The Marker (Dot) */
+    .marker {
+        position: absolute;
+        left: 26px; /* Center on line */
+        top: 25px;
+        width: 32px;
+        height: 32px;
+        background: var(--primary);
+        border: 4px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px var(--line-color);
+        z-index: 2;
+        color: white;
+        font-weight: bold;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.9rem;
+    }
+
+    /* Content Box */
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        padding: 25px;
+        border: 1px solid #e2e8f0;
+        transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+
+    /* Card Header */
+    .region-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 20px; }
+    .region-name { font-size: 1.6rem; color: var(--primary); font-weight: 800; margin: 0; }
+    .region-vol { font-size: 0.9rem; color: var(--secondary); background: #f1f5f9; padding: 5px 10px; border-radius: 20px; font-weight: 600; }
+
+    /* DATA GRID */
+    .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    
+    /* CTR SECTION */
+    .metric-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--secondary); margin-bottom: 10px; font-weight: 700; }
+    
+    .ctr-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 0.9rem; }
+    .ctr-label { width: 70px; font-weight: 600; }
+    .ctr-track { flex-grow: 1; height: 12px; background: #f1f5f9; border-radius: 6px; margin: 0 10px; overflow: hidden; }
+    .ctr-bar { height: 100%; border-radius: 6px; }
+    .ctr-val { width: 50px; text-align: right; font-weight: 700; color: var(--primary); }
+    
+    /* DEVICE SECTION (Stacked Bar) */
+    .device-bar-container { height: 24px; display: flex; border-radius: 6px; overflow: hidden; margin-bottom: 10px; background: #f1f5f9; }
+    .dev-seg { height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 600; transition: width 1s; position: relative; }
+    
+    /* Tooltip-like legend for devices */
+    .dev-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--secondary); }
+    .dev-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Colors */
+    .bg-wd { background: var(--primary); }
+    .bg-we { background: var(--highlight); }
+    
+    .dev-desk { background: #1e40af; } /* Dark Blue */
+    .dev-mob { background: #3b82f6; }  /* Blue */
+    .dev-tab { background: #06b6d4; }  /* Cyan */
+
+    /* Insights Text */
+    .insight-text { margin-top: 20px; font-size: 0.95rem; color: #475569; background: #fffbeb; padding: 10px 15px; border-radius: 6px; border-left: 4px solid #f59e0b; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Sverige-Resan</h1>
+        <div class="subtitle">Regional analys av läsarbeteende: Från Norr till Söder</div>
+    </header>
+
+    <div class="timeline">
+
+        <div class="region-stop">
+            <div class="marker">N</div>
+            <div class="card">
+                <div class="region-header">
+                    <h2 class="region-name">Norrland</h2>
+                    <span class="region-vol">Volymandel: 7.4%</span>
+                </div>
+                <div class="data-grid">
+                    <div>
+                        <div class="metric-title">Engagemang (CTR)</div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Vardag</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-wd" style="width: 100%"></div></div> <span class="ctr-val">2.36%</span>
+                        </div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Helg</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-we" style="width: 68%"></div></div>
+                            <span class="ctr-val">1.62%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="metric-title">Enhetsfördelning</div>
+                        <div class="device-bar-container">
+                            <div class="dev-seg dev-desk" style="width: 42.6%">43%</div>
+                            <div class="dev-seg dev-mob" style="width: 35.0%">35%</div>
+                            <div class="dev-seg dev-tab" style="width: 22.4%">22%</div>
+                        </div>
+                        <div class="dev-legend">
+                            <span class="dev-item"><div class="dot dev-desk"></div> Desktop</span>
+                            <span class="dev-item"><div class="dot dev-mob"></div> Mobil</span>
+                            <span class="dev-item"><div class="dot dev-tab"></div> Tablet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-text">
+                    <strong>Profil: "Engagemangsmotorn".</strong> Norrland har Sveriges överlägset högsta klickfrekvens (2,36 %) och störst andel surfplattor (22 %).
+                </div>
+            </div>
+        </div>
+
+        <div class="region-stop">
+            <div class="marker">GD</div>
+            <div class="card">
+                <div class="region-header">
+                    <h2 class="region-name">GävleDala</h2>
+                    <span class="region-vol">Volymandel: 11.5%</span>
+                </div>
+                <div class="data-grid">
+                    <div>
+                        <div class="metric-title">Engagemang (CTR)</div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Vardag</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-wd" style="width: 56%"></div></div>
+                            <span class="ctr-val">1.33%</span>
+                        </div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Helg</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-we" style="width: 47%"></div></div>
+                            <span class="ctr-val">1.12%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="metric-title">Enhetsfördelning</div>
+                        <div class="device-bar-container">
+                            <div class="dev-seg dev-desk" style="width: 43.7%">44%</div>
+                            <div class="dev-seg dev-mob" style="width: 35.3%">35%</div>
+                            <div class="dev-seg dev-tab" style="width: 21.0%">21%</div>
+                        </div>
+                        <div class="dev-legend">
+                            <span class="dev-item"><div class="dot dev-desk"></div> Desktop</span>
+                            <span class="dev-item"><div class="dot dev-mob"></div> Mobil</span>
+                            <span class="dev-item"><div class="dot dev-tab"></div> Tablet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-text" style="background:#f1f5f9; border-left-color:#64748b;">
+                    <strong>Profil: "Den stabila tvåan".</strong> Liknar Norrland i struktur men med något lägre nivåer. Starkt tablet-fäste (21 %).
+                </div>
+            </div>
+        </div>
+
+        <div class="region-stop">
+            <div class="marker">M</div>
+            <div class="card">
+                <div class="region-header">
+                    <h2 class="region-name">Mälardalen</h2>
+                    <span class="region-vol">Volymandel: 24.3%</span>
+                </div>
+                <div class="data-grid">
+                    <div>
+                        <div class="metric-title">Engagemang (CTR)</div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Vardag</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-wd" style="width: 42%"></div></div>
+                            <span class="ctr-val">1.01%</span>
+                        </div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Helg</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-we" style="width: 36%"></div></div>
+                            <span class="ctr-val">0.87%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="metric-title">Enhetsfördelning</div>
+                        <div class="device-bar-container">
+                            <div class="dev-seg dev-desk" style="width: 48.9%">49%</div>
+                            <div class="dev-seg dev-mob" style="width: 31.4%">31%</div>
+                            <div class="dev-seg dev-tab" style="width: 19.7%">20%</div>
+                        </div>
+                        <div class="dev-legend">
+                            <span class="dev-item"><div class="dot dev-desk"></div> Desktop</span>
+                            <span class="dev-item"><div class="dot dev-mob"></div> Mobil</span>
+                            <span class="dev-item"><div class="dot dev-tab"></div> Tablet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-text" style="background:#f1f5f9; border-left-color:#64748b;">
+                    <strong>Profil: "Pendlarna".</strong> Lägst engagemang av alla regioner. Hög desktop-andel indikerar läsning på jobbet snarare än hemma.
+                </div>
+            </div>
+        </div>
+
+        <div class="region-stop">
+            <div class="marker">S</div>
+            <div class="card">
+                <div class="region-header">
+                    <h2 class="region-name">Småland</h2>
+                    <span class="region-vol">Volymandel: 14.5%</span>
+                </div>
+                <div class="data-grid">
+                    <div>
+                        <div class="metric-title">Engagemang (CTR)</div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Vardag</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-wd" style="width: 49%"></div></div>
+                            <span class="ctr-val">1.16%</span>
+                        </div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Helg</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-we" style="width: 50%"></div></div>
+                            <span class="ctr-val">1.18%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="metric-title">Enhetsfördelning</div>
+                        <div class="device-bar-container">
+                            <div class="dev-seg dev-desk" style="width: 45.2%">45%</div>
+                            <div class="dev-seg dev-mob" style="width: 39.1%">39%</div>
+                            <div class="dev-seg dev-tab" style="width: 15.6%">16%</div>
+                        </div>
+                        <div class="dev-legend">
+                            <span class="dev-item"><div class="dot dev-desk"></div> Desktop</span>
+                            <span class="dev-item"><div class="dot dev-mob"></div> Mobil</span>
+                            <span class="dev-item"><div class="dot dev-tab"></div> Tablet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-text">
+                    <strong>Profil: "Mobil-länet".</strong> Högst andel mobiltrafik (39 %) av alla regioner. Jämn CTR mellan vardag och helg.
+                </div>
+            </div>
+        </div>
+
+        <div class="region-stop">
+            <div class="marker">Sk</div>
+            <div class="card">
+                <div class="region-header">
+                    <h2 class="region-name">Sydsverige</h2>
+                    <span class="region-vol">Volymandel: 42.3%</span>
+                </div>
+                <div class="data-grid">
+                    <div>
+                        <div class="metric-title">Engagemang (CTR)</div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Vardag</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-wd" style="width: 49%"></div></div>
+                            <span class="ctr-val">1.17%</span>
+                        </div>
+                        <div class="ctr-row">
+                            <span class="ctr-label">Helg</span>
+                            <div class="ctr-track"><div class="ctr-bar bg-we" style="width: 54%"></div></div>
+                            <span class="ctr-val">1.28%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="metric-title">Enhetsfördelning</div>
+                        <div class="device-bar-container">
+                            <div class="dev-seg dev-desk" style="width: 59.0%">59%</div>
+                            <div class="dev-seg dev-mob" style="width: 22.6%">23%</div>
+                            <div class="dev-seg dev-tab" style="width: 18.4%">18%</div>
+                        </div>
+                        <div class="dev-legend">
+                            <span class="dev-item"><div class="dot dev-desk"></div> Desktop</span>
+                            <span class="dev-item"><div class="dot dev-mob"></div> Mobil</span>
+                            <span class="dev-item"><div class="dot dev-tab"></div> Tablet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-text">
+                    <strong>Profil: "Helgläsaren".</strong> Den enda region där CTR ökar på helgen. Domineras av Desktop (59 %) och står för störst volymandel.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiz: Insticksannonser-Affären 2025</title>
+<style>
+body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f0f2f5;color:#333;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px;}
+.quiz-container{background:#fff;padding:40px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.1);width:100%;max-width:700px;text-align:center;}
+.section{display:none;animation:fadeIn .4s ease-in-out;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.progress-bar{width:100%;height:6px;background:#e2e8f0;border-radius:3px;margin-bottom:20px;overflow:hidden;}
+.progress-fill{height:100%;background:#22c55e;width:0%;transition:width .3s ease;}
+.question-counter{font-size:.85rem;color:#94a3b8;letter-spacing:1px;margin-bottom:10px;text-align:left;text-transform:uppercase;}
+.question-text{font-size:1.3rem;font-weight:600;margin-bottom:30px;text-align:left;color:#1e293b;}
+.options-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px;}
+.option-btn{width:100%;padding:16px 20px;border:2px solid #e2e8f0;border-radius:8px;background:#fff;cursor:pointer;text-align:left;font-size:1rem;color:#334155;transition:all .2s;font-weight:500;}
+.option-btn:hover{border-color:#93c5fd;background:#f8fafc;}
+.option-btn.selected{border-color:#1e3a8a;background:#eff6ff;color:#1e3a8a;font-weight:700;}
+.action-btn{background:#1e3a8a;color:#fff;border:none;padding:14px 32px;font-size:1rem;border-radius:6px;cursor:pointer;margin-top:30px;font-weight:600;transition:background .2s;width:100%;}
+.action-btn:hover{background:#172554;}
+.action-btn:disabled{background:#cbd5e1;cursor:not-allowed;}
+.score-circle{width:120px;height:120px;background:#1e3a8a;color:#fff;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 auto 20px;box-shadow:0 4px 10px rgba(30,58,138,0.3);}
+.score-number{font-size:2.5rem;font-weight:bold;}
+.score-total{font-size:.9rem;opacity:.8;}
+.feedback-msg{font-size:1.2rem;margin-bottom:30px;font-weight:600;}
+.review-list{text-align:left;margin-top:30px;border-top:2px solid #f1f5f9;padding-top:20px;max-height:400px;overflow-y:auto;}
+.review-item{border-bottom:1px solid #f1f5f9;padding:15px 0;}
+.ans-correct{color:#16a34a;font-weight:600;}
+.ans-wrong{color:#dc2626;text-decoration:line-through;margin-right:8px;}
+.review-info{font-size:.85rem;background:#f8fafc;padding:8px;border-radius:4px;color:#475569;margin-top:5px;border-left:3px solid #94a3b8;}
+</style>
+</head>
+<body>
+<div class="quiz-container">
+
+  <div id="start-screen" class="section active">
+    <h1>Insticksannonser: Kunskapstest</h1>
+    <p class="intro">Testa dina kunskaper om Insticksannons‑affären baserat på verifierad data från 2025.<br><br><strong>20 frågor.</strong></p>
+    <button id="btn-start" class="action-btn">Starta Quiz</button>
+  </div>
+
+  <div id="quiz-screen" class="section">
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+    <span class="question-counter">Fråga <span id="curr-q">1</span> av <span id="total-q">20</span></span>
+    <div id="question-text" class="question-text">Laddar fråga...</div>
+    <ul id="options-list" class="options-list"></ul>
+    <button id="btn-next" class="action-btn" disabled>Nästa fråga</button>
+  </div>
+
+  <div id="result-screen" class="section">
+    <h2>Resultat</h2>
+    <div class="score-circle">
+      <span id="final-score" class="score-number">0</span>
+      <span class="score-total">av 20</span>
+    </div>
+    <div id="feedback-msg" class="feedback-msg">...</div>
+    <button id="btn-restart" class="action-btn">Gör om testet</button>
+    <div id="review-list" class="review-list"></div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const questions=[
+{q:"Vilken övergripande trend sågs för annonsvolymen under hösten (Aug‑Okt) jämfört med våren?",a:["Minskad volym pga inflation","Markant ökning, särskilt på vardagar","Oförändrad volym men högre CTR"],correct:1,info:"Snittvolym per dag ökade med 20 % ('Back to Routine'‑effekten)."},
+{q:"Vilken veckodag hade högst CTR (1,55 %) för Lokala titlar under hösten?",a:["Måndag","Onsdag","Lördag"],correct:0,info:"Måndagar är starka lokalt (1,55 %)."},
+{q:"Vilken veckodag dominerade Nationell trafik (CTR 1,43 %)?",a:["Tisdag","Fredag","Lördag"],correct:2,info:"Lördag blev premiumdag för Nationell trafik."},
+{q:"Vad kännetecknar 'Back to Office'‑effekten för Nationella titlar Mån–Ons?",a:["Hög CTR mobil","Hög volym Desktop men låg CTR","Tablet tar över"],correct:1,info:"Desktop 63 % av volymen men CTR endast ca 0,58 %."},
+{q:"Vilken tid på dygnet är peaken för annonsvisningar?",a:["07:00","08:00","09:00"],correct:1,info:"Klockan 08:00 är morgontoppen."},
+{q:"När på dagen är CTR högst för Nationella titlar?",a:["06:00","11:00","12:00"],correct:1,info:"Sen förmiddag värst populär för klick."},
+{q:"Vilken enhet är 'Premium' med högst CTR i både lokala och nationella kategorier?",a:["Smartphone","Tablet","Desktop"],correct:1,info:"Tablet ~1,45 % CTR, högst av alla."},
+{q:"Hur utvecklades Tablet‑användandet Lokalt under hösten?",a:["Minskade","Ökade till ~18 % andel","Oförändrat"],correct:1,info:"Tablet tar andel av Desktop och Mobil lokalt."},
+{q:"Vilken förändring skedde med Slot 3 nationellt?",a:["Togs bort","Aktiverades och fick bra CTR (1,18 %)","Noll visningar"],correct:1,info:"Slot 3 aktiverades och presterade bra i höstperioden."},
+{q:"Hur presterar Slot 4 (Lokalt)?",a:["Sämst av alla","Bäst CTR (1,35 %)","Ingen klickar"],correct:1,info:"Slot 4 har högre CTR än Slot 2 och 3 även rensat för felklick."},
+{q:"Vad betyder 'negativ differens' (–0,28 p.p.) mot Slot 3?",a:["CTR sjunker","CTR ökar","Volym ökar"],correct:1,info:"Negativt tapp betyder ökat engagemang på Slot 4."},
+{q:"Vad kännetecknar 'Röda dagar' i heatmapen?",a:["Ingen trafik","Volym −80 % men bibehållen CTR","Usel CTR"],correct:1,info:"Mycket lägre volym men högt engagemang."},
+{q:"Hur var CTR‑stabiliteten mellan vår och höst?",a:["Instabil","Mycket stabil","Sjönk"],correct:1,info:"CTR nästan identisk mellan perioderna."},
+{q:"Vilken lokal titel är 'Super‑Performer' > 2 % CTR?",a:["DN","BBLAT","Skaraborgs"],correct:1,info:"BBLAT upp mot 2,7 % CTR på måndagar."},
+{q:"Vad hände med lokal lunchtrafik (kl 12)?",a:["Minskade","Oförändrad","Ökade ~70 %"],correct:2,info:"Lunchtrafiken ökade signifikant under hösten."},
+
+<!-- ✅ Fråga 17 rättad -->
+{q:"Hur stor andel av Nationell trafik sker via Desktop?",a:["30 %","55 %","80 %"],correct:2,info:"Nya data visar att Desktop står för cirka 80 % av den nationella trafiken (ännu högre mån–tis)."},
+
+{q:"Hur mycket trafik försvinner mellan Slot 3 och 4 lokalt?",a:["20 %","50 %","Ca 76 %"],correct:2,info:"Tappet är stort men kvarvarande trafik har hög CTR."},
+{q:"Skillnad Måndag Lokalt vs Nationellt?",a:["Ingen","Nationellt starkast","Lokalt högst CTR – Nationellt svagast"],correct:2,info:"Måndag bäst lokalt (1,55 %), sämst nationellt (0,58 %)."},
+{q:"Viktigaste affärsrekommendationen för Slot 4?",a:["Sänk pris","Sälj som 'High Intent'","Ta bort"],correct:1,info:"Slot 4 bör säljas som nischat kvalitetslager."},
+{q:"Vilken enhet bör paketeras som 'Premium‑produkt'?",a:["Smartphone","Desktop","Tablet"],correct:2,info:"Tablet har högst CTR och nås av köpstarka målgrupper."}
+];
+
+let i=0,score=0,answers=[],sel=null;
+const els={start:document.getElementById("start-screen"),quiz:document.getElementById("quiz-screen"),result:document.getElementById("result-screen"),btnStart:document.getElementById("btn-start"),btnNext:document.getElementById("btn-next"),btnRestart:document.getElementById("btn-restart"),qText:document.getElementById("question-text"),optList:document.getElementById("options-list"),currQ:document.getElementById("curr-q"),totalQ:document.getElementById("total-q"),progress:document.getElementById("progress-fill"),final:document.getElementById("final-score"),feedback:document.getElementById("feedback-msg"),review:document.getElementById("review-list")};
+els.totalQ.textContent=questions.length;
+
+els.btnStart.onclick=()=>{els.start.classList.remove("active");els.quiz.classList.add("active");i=0;score=0;answers=[];loadQ();};
+els.btnNext.onclick=()=>{if(sel===null)return;answers.push({qIndex:i,sel});if(sel===questions[i].correct)score++;i++;if(i<questions.length)loadQ();else showResult();};
+els.btnRestart.onclick=()=>{els.result.classList.remove("active");els.start.classList.add("active");els.progress.style.width="0%";};
+
+function loadQ(){
+ const q=questions[i];
+ els.currQ.textContent=i+1;
+ els.qText.textContent=q.q;
+ els.optList.innerHTML="";
+ els.btnNext.disabled=true;
+ els.btnNext.textContent=(i===questions.length-1)?"Visa resultat":"Nästa fråga";
+ sel=null;
+ els.progress.style.width=(i/questions.length*100)+"%";
+ requestAnimationFrame(()=>{
+   q.a.forEach((t,idx)=>{
+     const li=document.createElement("li");
+     const b=document.createElement("button");
+     b.className="option-btn";b.textContent=t;
+     b.onclick=()=>{
+       [...els.optList.querySelectorAll(".option-btn")].forEach(x=>x.classList.remove("selected"));
+       b.classList.add("selected");sel=idx;els.btnNext.disabled=false;
+     };
+     li.appendChild(b);els.optList.appendChild(li);
+   });
+ });
+}
+
+function showResult(){
+ els.quiz.classList.remove("active");
+ els.result.classList.add("active");
+ els.final.textContent=score;
+ const ratio=score/questions.length;
+ els.feedback.textContent=ratio===1?"🏆 Perfekt – alla rätt!":ratio>=0.8?"🌟 Utmärkt jobb!":ratio>=0.5?"👍 Godkänt.":"📚 Behöver fördjupning.";
+ els.review.innerHTML=answers.map((a,k)=>{
+   const q=questions[a.qIndex];const ok=a.sel===q.correct;
+   return `<div class='review-item'>
+     <div class='review-q'>${k+1}. ${q.q}</div>
+     <div class='review-ans'>Ditt svar: <span class='${ok?'ans-correct':'ans-wrong'}'>${q.a[a.sel]}</span>${!ok?`<br><span class='ans-correct'>Rätt: ${q.a[q.correct]}</span>`:""}</div>
+     <div class='review-info'>💡 ${q.info}</div>
+   </div>`;
+ }).join("");
+}
+});
+</script>
+</body>
+</html>
